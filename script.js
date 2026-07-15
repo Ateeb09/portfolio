@@ -209,32 +209,5 @@ document.addEventListener('DOMContentLoaded', () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   });
 
-  // ==========================================
-  // CONTACT FORM MOCK HANDLING
-  // ==========================================
-  const contactForm = document.getElementById('contact-form');
-  
-  if (contactForm) {
-    contactForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const submitBtn = contactForm.querySelector('button[type="submit"]');
-      const originalText = submitBtn.innerHTML;
-      
-      submitBtn.disabled = true;
-      submitBtn.innerHTML = 'Sending...';
 
-      // Simulate network request
-      setTimeout(() => {
-        submitBtn.innerHTML = 'Message Sent!';
-        submitBtn.style.background = 'linear-gradient(135deg, #10b981 0%, #059669 100%)'; // Green feedback
-        contactForm.reset();
-
-        setTimeout(() => {
-          submitBtn.disabled = false;
-          submitBtn.innerHTML = originalText;
-          submitBtn.style.background = ''; // Restore original style
-        }, 3000);
-      }, 1500);
-    });
-  }
 });
