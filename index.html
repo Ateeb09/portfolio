@@ -1,657 +1,429 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Ateeb Ahmad | Portfolio - Full-Stack Developer & Backend Engineer</title>
-  <meta name="description" content="Portfolio of Ateeb Ahmad, a Computer Science undergraduate skilled in Full-Stack Web Development (Django, FastAPI, React), Backend Engineering, and AI-based systems.">
-  <link rel="stylesheet" href="styles.css">
-  <!-- Lucide Icons CDN -->
-  <script src="https://unpkg.com/lucide@latest"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ateeb Ahmad | Applied ML & Backend Engineer</title>
+<meta name="description" content="Ateeb Ahmad builds applied ML and LLM-powered systems end to end: data, models, backend APIs and a usable interface. Final-year CSE, Dayananda Sagar University.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#EEF1F4;
+    --panel:#FFFFFF;
+    --ink:#13203A;
+    --muted:#5B6780;
+    --line:#CBD2DC;
+    --cobalt:#2F5BFF;
+    --amber:#E8A500;
+    --ok:#1E9E6A;
+    --display:"Bricolage Grotesque", system-ui, sans-serif;
+    --body:"Instrument Sans", system-ui, sans-serif;
+    --code:"JetBrains Mono", ui-monospace, monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  :focus-visible{outline:3px solid var(--cobalt);outline-offset:3px;border-radius:4px}
+  .wrap{max-width:1160px;margin:0 auto;padding:0 28px}
+
+  /* nav */
+  header{position:sticky;top:0;z-index:10;background:rgba(238,241,244,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  nav{display:flex;align-items:center;justify-content:space-between;height:62px}
+  .brand{font-family:var(--display);font-weight:800;font-size:20px;text-decoration:none;letter-spacing:-.02em}
+  nav ul{display:flex;gap:26px;list-style:none}
+  nav ul a{text-decoration:none;color:var(--muted);font-weight:500;font-size:15px}
+  nav ul a:hover{color:var(--ink)}
+  .nav-cta{background:var(--ink);color:#fff !important;padding:8px 16px;border-radius:999px}
+
+  /* hero */
+  .hero{display:grid;grid-template-columns:1fr 1.05fr;gap:56px;align-items:center;padding-top:72px;padding-bottom:88px}
+  .status{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--muted);margin-bottom:22px}
+  .status i{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 4px rgba(30,158,106,.15)}
+  h1{font-family:var(--display);font-weight:800;font-size:clamp(44px,6.2vw,80px);line-height:.98;letter-spacing:-.035em;margin-bottom:24px}
+  .lede{font-size:19px;color:var(--muted);max-width:30em;margin-bottom:32px}
+  .lede strong{color:var(--ink);font-weight:600}
+  .actions{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:28px}
+  .btn{display:inline-block;text-decoration:none;font-weight:600;font-size:15px;padding:13px 22px;border-radius:10px;border:1.5px solid var(--ink)}
+  .btn.primary{background:var(--cobalt);border-color:var(--cobalt);color:#fff}
+  .btn.primary:hover{background:#1E45E0}
+  .btn:not(.primary):hover{background:var(--ink);color:#fff}
+  .socials{display:flex;gap:18px;font-size:15px}
+  .socials a{color:var(--muted);text-underline-offset:4px}
+  .socials a:hover{color:var(--cobalt)}
+
+  /* NOVA console */
+  .console{background:var(--ink);color:#DCE3F0;border-radius:18px;padding:22px;box-shadow:0 30px 60px -30px rgba(19,32,58,.55)}
+  .console-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;gap:12px}
+  .console-title{font-family:var(--display);font-weight:600;font-size:17px;color:#fff}
+  .console-title span{display:block;font-family:var(--body);font-weight:400;font-size:13px;color:#8D9AB5}
+  .toggle{display:flex;align-items:center;gap:8px;font-size:13px;color:#B6C1D6;cursor:pointer;user-select:none;white-space:nowrap}
+  .toggle input{appearance:none;width:36px;height:20px;border-radius:999px;background:#33415F;position:relative;cursor:pointer;transition:background .2s}
+  .toggle input::after{content:"";position:absolute;top:3px;left:3px;width:14px;height:14px;border-radius:50%;background:#fff;transition:transform .2s}
+  .toggle input:checked{background:var(--cobalt)}
+  .toggle input:checked::after{transform:translateX(16px)}
+  .cmds{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+  .cmd{font-family:var(--code);font-size:13px;background:#1E2C4A;color:#DCE3F0;border:1px solid #33415F;border-radius:8px;padding:7px 11px;cursor:pointer}
+  .cmd:hover{border-color:#6F86C9}
+  .cmd[aria-pressed="true"]{background:var(--cobalt);border-color:var(--cobalt);color:#fff}
+  .heard{font-family:var(--code);font-size:14px;color:#fff;background:#0C1528;border-radius:10px;padding:12px 14px;margin-bottom:14px;min-height:46px}
+  .heard em{font-style:normal;color:#8D9AB5}
+  .tiers{list-style:none;display:grid;gap:8px;margin-bottom:14px}
+  .tier{display:grid;grid-template-columns:22px 1fr auto;gap:10px;align-items:center;padding:10px 12px;border-radius:10px;border:1px solid #2A3756;font-size:14px;transition:border-color .25s, background .25s}
+  .tier .dot{width:10px;height:10px;border-radius:50%;background:#33415F;justify-self:center}
+  .tier .res{font-family:var(--code);font-size:12px;color:#8D9AB5}
+  .tier.skip{opacity:.55}
+  .tier.skip .dot{background:var(--amber)}
+  .tier.skip .res{color:var(--amber)}
+  .tier.hit{border-color:var(--ok);background:rgba(30,158,106,.12)}
+  .tier.hit .dot{background:var(--ok)}
+  .tier.hit .res{color:#7FE0B5}
+  .out{font-family:var(--code);font-size:13px;color:#B6C1D6;border-top:1px dashed #33415F;padding-top:12px;min-height:44px}
+  .out b{color:#fff;font-weight:500}
+  .out .warn{color:var(--amber)}
+  .console-foot{font-size:12px;color:#8D9AB5;margin-top:12px}
+
+  /* sections */
+  section{padding:84px 0;border-top:1px solid var(--line)}
+  .sec-head{display:grid;grid-template-columns:280px 1fr;gap:40px;margin-bottom:44px}
+  h2{font-family:var(--display);font-weight:800;font-size:clamp(32px,4vw,46px);letter-spacing:-.03em;line-height:1}
+  .sec-head p{color:var(--muted);max-width:34em;align-self:end}
+
+  /* experience */
+  .job{display:grid;grid-template-columns:280px 1fr;gap:40px}
+  .job .when{color:var(--muted);font-size:15px}
+  .job .when b{display:block;color:var(--ink);font-family:var(--display);font-weight:600;font-size:22px;letter-spacing:-.01em}
+  .job h3{font-family:var(--display);font-weight:600;font-size:22px;margin-bottom:10px}
+  .job ul{padding-left:18px;color:var(--muted);max-width:40em}
+  .job li{margin-bottom:6px}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+  .chips span{font-size:13px;font-weight:500;padding:4px 10px;border-radius:6px;background:#DDE3EB;color:var(--ink)}
+
+  /* projects */
+  .projects{display:grid;grid-template-columns:repeat(6,1fr);gap:20px}
+  .proj{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:28px;display:flex;flex-direction:column}
+  .proj.lead{grid-column:span 6;display:grid;grid-template-columns:1.1fr 1fr;gap:40px;padding:36px}
+  .proj.half{grid-column:span 3}
+  .proj .yr{font-size:14px;color:var(--muted);margin-bottom:6px}
+  .proj h3{font-family:var(--display);font-weight:800;font-size:28px;letter-spacing:-.02em;line-height:1.1;margin-bottom:10px}
+  .proj.lead h3{font-size:clamp(32px,3.6vw,44px)}
+  .proj .what{color:var(--muted);margin-bottom:16px}
+  .proj ul{padding-left:18px;color:var(--muted);font-size:16px}
+  .proj li{margin-bottom:6px}
+  .proj .links{display:flex;gap:18px;margin-top:auto;padding-top:20px;font-weight:600;font-size:15px}
+  .proj .links a{color:var(--cobalt);text-underline-offset:4px}
+  .metric-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0 4px}
+  .metric-row div{border-left:3px solid var(--cobalt);padding-left:12px;font-size:14px;color:var(--muted)}
+  .metric-row b{display:block;font-family:var(--display);font-size:22px;color:var(--ink);font-weight:600}
+
+  /* skills */
+  .skills{display:grid;grid-template-columns:repeat(3,1fr);gap:36px 40px}
+  .skill h3{font-family:var(--display);font-weight:600;font-size:19px;margin-bottom:10px;padding-bottom:10px;border-bottom:2px solid var(--ink)}
+  .skill p{color:var(--muted)}
+
+  /* education */
+  .edu{display:grid;grid-template-columns:280px 1fr 1fr;gap:40px}
+  .edu h3{font-family:var(--display);font-weight:600;font-size:22px;margin-bottom:6px}
+  .edu p{color:var(--muted)}
+  .edu .big{font-family:var(--display);font-weight:800;font-size:56px;letter-spacing:-.03em;line-height:1;color:var(--ink)}
+
+  /* contact */
+  .contact{background:var(--ink);color:#fff;border-top:none}
+  .contact h2{font-size:clamp(40px,6vw,76px);max-width:12em;margin-bottom:28px}
+  .contact p{color:#B6C1D6;max-width:34em;margin-bottom:32px;font-size:19px}
+  .contact .mail{font-family:var(--display);font-weight:600;font-size:clamp(22px,3vw,34px);color:#fff;text-underline-offset:8px;text-decoration-color:var(--cobalt);text-decoration-thickness:3px}
+  .contact .socials{margin-top:36px}
+  .contact .socials a{color:#B6C1D6}
+  footer{background:var(--ink);color:#8D9AB5;font-size:14px;padding:22px 0 30px;border-top:1px solid #2A3756}
+
+  @media (max-width:920px){
+    .hero{grid-template-columns:1fr;gap:40px;padding-top:48px}
+    .sec-head,.job,.edu{grid-template-columns:1fr;gap:14px}
+    .proj.lead{grid-template-columns:1fr;gap:10px}
+    .proj.half{grid-column:span 6}
+    .skills{grid-template-columns:1fr 1fr}
+    nav ul li:not(:last-child){display:none}
+  }
+  @media (max-width:560px){
+    .wrap{padding:0 18px}
+    .skills{grid-template-columns:1fr}
+    .metric-row{grid-template-columns:1fr}
+    .console-head{flex-direction:column;align-items:flex-start}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none !important;scroll-behavior:auto !important}}
+</style>
 </head>
 <body>
 
-  <!-- ==========================================
-       NAVIGATION BAR
-       ========================================== -->
-  <nav class="navbar">
-    <div class="container">
-      <a href="#home" class="nav-logo">
-        <i data-lucide="code"></i> Ateeb Ahmad
-      </a>
-      
-      <ul class="nav-links" id="nav-links">
-        <li><a href="#home" class="nav-link active">Home</a></li>
-        <li><a href="#about" class="nav-link">About</a></li>
-        <li><a href="#skills" class="nav-link">Skills</a></li>
-        <li><a href="#projects" class="nav-link">Projects</a></li>
-        <li><a href="#education" class="nav-link">Education</a></li>
-        <li><a href="#contact" class="nav-link">Contact</a></li>
+<header>
+  <div class="wrap">
+    <nav aria-label="Main">
+      <a href="#top" class="brand">Ateeb Ahmad</a>
+      <ul>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#contact" class="nav-cta">Contact</a></li>
       </ul>
+    </nav>
+  </div>
+</header>
 
-      <div class="nav-actions">
-        <button id="theme-toggle" class="theme-toggle" aria-label="Toggle light/dark theme">
-          <i data-lucide="sun"></i>
-        </button>
-        <button id="mobile-menu-btn" class="mobile-menu-btn" aria-label="Toggle navigation menu">
-          <i data-lucide="menu"></i>
-        </button>
+<main id="top">
+  <div class="wrap hero">
+    <div>
+      <p class="status"><i></i>Open to AI/ML and data science internships</p>
+      <h1>I build ML systems that still work when the cloud doesn't.</h1>
+      <p class="lede">Final-year CSE student at Dayananda Sagar University. I take ideas from <strong>data and models</strong> through <strong>backend APIs</strong> to an interface people actually use: local LLM agents, CNN classifiers, Gemini-powered products and Temporal workflows.</p>
+      <div class="actions">
+        <a class="btn primary" href="#projects">See projects</a>
+        <!-- Put your resume PDF in the repo root with this file name -->
+        <a class="btn" href="Ateeb_Resume.pdf" target="_blank" rel="noopener">Download resume</a>
+      </div>
+      <div class="socials">
+        <a href="https://github.com/Ateeb09" target="_blank" rel="noopener">GitHub</a>
+        
+        <a href="https://www.linkedin.com/in/ateeb-ahmad-dev/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="mailto:ateebahmad009@gmail.com">Email</a>
       </div>
     </div>
-  </nav>
 
-  <!-- ==========================================
-       HERO SECTION
-       ========================================== -->
-  <section id="home" class="hero">
-    <div class="hero-glow-bg"></div>
-    <div class="container hero-grid">
-      <div class="hero-content">
-        <div class="hero-tag">
-          <i data-lucide="sparkles"></i> Computer Science Undergraduate
-        </div>
-        <h1 class="hero-title">
-          Hi, I'm <br><span>Ateeb Ahmad</span>
-        </h1>
-        <p class="hero-desc">
-          Full-Stack Web Developer & Backend Engineer based in Bangalore, India. 
-          Dedicated to building scalable backend architectures, deployment-ready applications, and AI-driven solutions.
-        </p>
-        <div class="hero-buttons">
-          <a href="#projects" class="btn btn-primary">
-            View My Work <i data-lucide="arrow-right"></i>
-          </a>
-          <a href="Ateeb's Resume.pdf" class="btn btn-secondary" target="_blank">
-            Get Resume <i data-lucide="download"></i>
-          </a>
-        </div>
-        <div class="hero-socials">
-          <a href="https://linkedin.com" target="_blank" class="social-link" aria-label="LinkedIn Profile">
-            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-linkedin"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
-          </a>
-          <a href="https://github.com" target="_blank" class="social-link" aria-label="GitHub Profile">
-            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-github"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
-          </a>
-          <a href="mailto:ateebahmad009@gmail.com" class="social-link" aria-label="Send Email">
-            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-mail"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-          </a>
-        </div>
+    <!-- Interactive NOVA intent pipeline -->
+    <div class="console" aria-labelledby="nova-title">
+      <div class="console-head">
+        <div class="console-title" id="nova-title">Try NOVA's intent pipeline<span>Pick a voice command. Watch which tier resolves it.</span></div>
+        <label class="toggle"><input type="checkbox" id="llm" checked> LLM online</label>
       </div>
-
-      <div class="hero-img-container">
-        <div class="hero-tech-art float-anim">
-          <svg viewBox="0 0 400 400" width="100%" height="100%" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <circle cx="200" cy="200" r="120" fill="url(#hero-glow)" opacity="0.15" />
-            <circle cx="200" cy="200" r="150" stroke="url(#ring-gradient-1)" stroke-width="2" stroke-dasharray="10 30" style="animation: spin-slow 25s linear infinite;" />
-            <circle cx="200" cy="200" r="130" stroke="url(#ring-gradient-2)" stroke-width="1.5" stroke-dasharray="40 10 5 10" style="animation: spin-slow 15s linear infinite reverse;" />
-            
-            <g transform="translate(80, 110)">
-              <rect width="240" height="180" rx="12" fill="var(--bg-secondary)" stroke="var(--border-color)" stroke-width="2" style="filter: drop-shadow(0 10px 25px rgba(0,0,0,0.5));" />
-              <path d="M0 12 C0 5.37 5.37 0 12 0 H228 C234.63 0 240 5.37 240 12 V30 H0 V12 Z" fill="rgba(255,255,255,0.03)" />
-              <circle cx="20" cy="15" r="5" fill="#ef4444" />
-              <circle cx="36" cy="15" r="5" fill="#f59e0b" />
-              <circle cx="52" cy="15" r="5" fill="#10b981" />
-              <text x="95" y="19" fill="var(--text-muted)" font-family="monospace" font-size="11" font-weight="600">fastapi_server.py</text>
-              
-              <g transform="translate(20, 55)">
-                <text x="0" y="0" fill="#f472b6" font-family="monospace" font-size="12" font-weight="600">from</text>
-                <text x="35" y="0" fill="var(--text-primary)" font-family="monospace" font-size="12">fastapi</text>
-                <text x="85" y="0" fill="#f472b6" font-family="monospace" font-size="12" font-weight="600">import</text>
-                <text x="135" y="0" fill="var(--text-primary)" font-family="monospace" font-size="12">FastAPI</text>
-                
-                <text x="0" y="20" fill="var(--text-primary)" font-family="monospace" font-size="12">app = FastAPI(title=</text>
-                <text x="135" y="20" fill="#34d399" font-family="monospace" font-size="12">"NOVA_API"</text>
-                <text x="205" y="20" fill="var(--text-primary)" font-family="monospace" font-size="12">)</text>
-                
-                <text x="0" y="45" fill="#38bdf8" font-family="monospace" font-size="12">@app</text>
-                <text x="32" y="45" fill="var(--text-primary)" font-family="monospace" font-size="12">.get(</text>
-                <text x="65" y="45" fill="#34d399" font-family="monospace" font-size="12">"/ai/status"</text>
-                <text x="145" y="45" fill="var(--text-primary)" font-family="monospace" font-size="12">)</text>
-                
-                <text x="0" y="65" fill="#f472b6" font-family="monospace" font-size="12" font-weight="600">async def</text>
-                <text x="65" y="65" fill="#a78bfa" font-family="monospace" font-size="12">check_assistant</text>
-                <text x="165" y="65" fill="var(--text-primary)" font-family="monospace" font-size="12">():</text>
-                
-                <text x="15" y="85" fill="#f472b6" font-family="monospace" font-size="12" font-weight="600">return</text>
-                <text x="65" y="85" fill="var(--text-primary)" font-family="monospace" font-size="12">{</text>
-                <text x="75" y="85" fill="#34d399" font-family="monospace" font-size="12">"status"</text>
-                <text x="125" y="85" fill="var(--text-primary)" font-family="monospace" font-size="12">: </text>
-                <text x="135" y="85" fill="#34d399" font-family="monospace" font-size="12">"active_ready"</text>
-                <text x="222" y="85" fill="var(--text-primary)" font-family="monospace" font-size="12">}</text>
-              </g>
-            </g>
-
-            <g transform="translate(25, 230)">
-              <rect width="80" height="70" rx="8" fill="var(--bg-card)" stroke="var(--border-color)" stroke-width="1.5" style="backdrop-filter: blur(5px);" />
-              <g transform="translate(15, 12)">
-                <ellipse cx="25" cy="10" rx="15" ry="5" fill="url(#db-gradient)" stroke="var(--accent-secondary)" stroke-width="1" />
-                <path d="M10 10 V18 C10 20 17 22 25 22 C33 22 40 20 40 18 V10" fill="none" stroke="var(--accent-secondary)" stroke-width="1" />
-                <path d="M10 16 V24 C10 26 17 28 25 28 C33 28 40 26 40 24 V16" fill="none" stroke="var(--accent-secondary)" stroke-width="1" />
-              </g>
-              <text x="40" y="58" fill="var(--text-primary)" font-family="sans-serif" font-size="10" font-weight="600" text-anchor="middle">MongoDB</text>
-            </g>
-
-            <g transform="translate(290, 60)">
-              <rect width="80" height="70" rx="8" fill="var(--bg-card)" stroke="var(--border-color)" stroke-width="1.5" style="backdrop-filter: blur(5px);" />
-              <g transform="translate(28, 12)">
-                <path d="M12 0 L15 9 L24 12 L15 15 L12 24 L9 15 L0 12 L9 9 Z" fill="url(#ai-gradient)" style="filter: drop-shadow(0 0 5px var(--accent-secondary));" />
-              </g>
-              <text x="40" y="58" fill="var(--text-primary)" font-family="sans-serif" font-size="10" font-weight="600" text-anchor="middle">Gemini AI</text>
-            </g>
-            
-            <defs>
-              <radialGradient id="hero-glow" cx="50%" cy="50%" r="50%">
-                <stop offset="0%" stop-color="var(--accent-primary)" />
-                <stop offset="100%" stop-color="rgba(0,0,0,0)" />
-              </radialGradient>
-              <linearGradient id="ring-gradient-1" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="var(--accent-primary)" />
-                <stop offset="100%" stop-color="rgba(0,0,0,0)" />
-              </linearGradient>
-              <linearGradient id="ring-gradient-2" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="var(--accent-secondary)" />
-                <stop offset="100%" stop-color="rgba(0,0,0,0)" />
-              </linearGradient>
-              <linearGradient id="db-gradient" x1="0%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" stop-color="var(--accent-secondary)" stop-opacity="0.6" />
-                <stop offset="100%" stop-color="var(--accent-secondary)" stop-opacity="0.1" />
-              </linearGradient>
-              <linearGradient id="ai-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#f472b6" />
-                <stop offset="100%" stop-color="var(--accent-secondary)" />
-              </linearGradient>
-            </defs>
-          </svg>
-        </div>
+      <div class="cmds" role="group" aria-label="Sample commands">
+        <button class="cmd" data-i="0">"open chrome and search fastapi docs"</button>
+        <button class="cmd" data-i="1">"volume up"</button>
+        <button class="cmd" data-i="2">"opn spotfy"</button>
+        <button class="cmd" data-i="3">"run git status"</button>
       </div>
-    </div>
-  </section>
-
-  <!-- ==========================================
-       STATS CONTAINER
-       ========================================== -->
-  <div class="container">
-    <div class="stats-grid glass-panel">
-      <div class="stat-card">
-        <div class="stat-number">8.43</div>
-        <div class="stat-label">CGPA (B.Tech CSE)</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-number">3+</div>
-        <div class="stat-label">Major Scale Projects</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-number">2027</div>
-        <div class="stat-label">Graduation Year</div>
-      </div>
+      <div class="heard" id="heard"><em>Whisper transcript appears here</em></div>
+      <ol class="tiers" id="tiers">
+        <li class="tier"><span class="dot"></span>Gemini / Ollama (Llama 3)<span class="res">waiting</span></li>
+        <li class="tier"><span class="dot"></span>Rule-based matcher<span class="res">waiting</span></li>
+        <li class="tier"><span class="dot"></span>Fuzzy keyword match<span class="res">waiting</span></li>
+      </ol>
+      <div class="out" id="out" aria-live="polite">Action output appears here</div>
+      <p class="console-foot">A simulation of the real fallback logic in <a href="https://github.com/Ateeb09/NOVA" target="_blank" rel="noopener">NOVA</a>. Turn the LLM off to see the offline path.</p>
     </div>
   </div>
 
-  <!-- ==========================================
-       ABOUT SECTION
-       ========================================== -->
-  <section id="about">
-    <div class="container">
-      <div class="section-header">
-        <h2 class="section-title">About Me</h2>
-        <p class="section-subtitle">A passion for backend systems, AI automation, and building deployment-ready platforms.</p>
+  <section id="work">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Experience</h2>
+        <p>Where I've shipped code for someone other than myself.</p>
       </div>
-
-      <div class="about-grid">
-        <div class="about-content">
-          <h3>Full-Stack Developer & Backend Architect</h3>
-          <p>
-            I am a Computer Science undergraduate at Dayananda Sagar University. My journey in tech is driven by a deep fascination with how complex systems operate behind the scenes. I specialize in designing backend logic, automation workflows, and deploying robust applications.
-          </p>
-          <p>
-            With solid foundations in Python, SQL, and REST APIs, I bridge the gap between AI research and full-stack software development. I enjoy building platforms that solve real-world problems, integrating Stripe payments, Gemini AI, and cloud services into seamless products.
-          </p>
-          
-          <div class="about-details">
-            <div class="about-detail-item">
-              <span class="label">Location</span>
-              <span class="value">Bangalore, India</span>
-            </div>
-            <div class="about-detail-item">
-              <span class="label">Education</span>
-              <span class="value">B.Tech in CS Engineering</span>
-            </div>
-            <div class="about-detail-item">
-              <span class="label">Primary Email</span>
-              <span class="value"><a href="mailto:ateebahmad009@gmail.com" style="color: var(--accent-secondary); text-decoration: none; border-bottom: 1px dashed var(--accent-secondary);">ateebahmad009@gmail.com</a></span>
-            </div>
-            <div class="about-detail-item">
-              <span class="label">Contact Phone</span>
-              <span class="value">+91 7428472221</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="about-highlights">
-          <div class="highlight-card glass-panel">
-            <div class="highlight-icon">
-              <i data-lucide="server"></i>
-            </div>
-            <div class="highlight-info">
-              <h4>Backend Engineering</h4>
-              <p>Developing scalable endpoints, databases, and microservices with FastAPI, Django, and SQLite/MongoDB.</p>
-            </div>
-          </div>
-
-          <div class="highlight-card glass-panel">
-            <div class="highlight-icon">
-              <i data-lucide="brain-circuit"></i>
-            </div>
-            <div class="highlight-info">
-              <h4>AI & Automation Workflows</h4>
-              <p>Integrating Large Language Models (LLMs) like Gemini API for resume analysis, chat helpers, and backend pipelines.</p>
-            </div>
-          </div>
-
-          <div class="highlight-card glass-panel">
-            <div class="highlight-icon">
-              <i data-lucide="layers"></i>
-            </div>
-            <div class="highlight-info">
-              <h4>Full-Stack Capabilities</h4>
-              <p>Structuring clean client interfaces with React and TailwindCSS connected to deployment-ready API servers.</p>
-            </div>
-          </div>
+      <div class="job">
+        <div class="when"><b>Mantra Labs</b>2026, Bangalore</div>
+        <div>
+          <h3>Workflow Automation Intern</h3>
+          <ul>
+            <li>Built an invoice workflow with the Temporal Python SDK covering workflow definition, worker setup and a human approval step.</li>
+            <li>Separated workflow, worker and approval components so orchestration and review logic can be tested on their own.</li>
+          </ul>
+          <div class="chips"><span>Python</span><span>Temporal</span><span>Workflow orchestration</span><span>Human-in-the-loop</span></div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ==========================================
-       SKILLS SECTION
-       ========================================== -->
-  <section id="skills" class="glass-panel-section">
-    <div class="container">
-      <div class="section-header">
-        <h2 class="section-title">Technical Skills</h2>
-        <p class="section-subtitle">Proficiencies in modern programming languages, libraries, and frameworks.</p>
-      </div>
-
-      <div class="skills-grid">
-        <!-- Languages -->
-        <div class="skill-category-card glass-panel">
-          <div class="skill-category-header">
-            <div class="skill-category-icon"><i data-lucide="terminal"></i></div>
-            <h3>Languages</h3>
-          </div>
-          <div class="skills-list">
-            <div class="skill-item">
-              <div class="skill-info"><span class="skill-name">Python</span><span class="skill-level">95%</span></div>
-              <div class="skill-progress-bar"><div class="skill-progress-fill" data-level="95%"></div></div>
-            </div>
-            <div class="skill-item">
-              <div class="skill-info"><span class="skill-name">SQL</span><span class="skill-level">85%</span></div>
-              <div class="skill-progress-bar"><div class="skill-progress-fill" data-level="85%"></div></div>
-            </div>
-            <div class="skill-item">
-              <div class="skill-info"><span class="skill-name">JavaScript (Basics)</span><span class="skill-level">70%</span></div>
-              <div class="skill-progress-bar"><div class="skill-progress-fill" data-level="70%"></div></div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Web Development -->
-        <div class="skill-category-card glass-panel">
-          <div class="skill-category-header">
-            <div class="skill-category-icon"><i data-lucide="globe"></i></div>
-            <h3>Web Development</h3>
-          </div>
-          <div class="skills-list">
-            <div class="skill-item">
-              <div class="skill-info"><span class="skill-name">Django</span><span class="skill-level">90%</span></div>
-              <div class="skill-progress-bar"><div class="skill-progress-fill" data-level="90%"></div></div>
-            </div>
-            <div class="skill-item">
-              <div class="skill-info"><span class="skill-name">FastAPI</span><span class="skill-level">85%</span></div>
-              <div class="skill-progress-bar"><div class="skill-progress-fill" data-level="85%"></div></div>
-            </div>
-            <div class="skill-item">
-              <div class="skill-info"><span class="skill-name">React</span><span class="skill-level">75%</span></div>
-              <div class="skill-progress-bar"><div class="skill-progress-fill" data-level="75%"></div></div>
-            </div>
-            <div class="skill-item">
-              <div class="skill-info"><span class="skill-name">CSS3 / TailwindCSS</span><span class="skill-level">80%</span></div>
-              <div class="skill-progress-bar"><div class="skill-progress-fill" data-level="80%"></div></div>
-            </div>
-          </div>
-        </div>
-
-        <!-- ML & AI / Databases -->
-        <div class="skill-category-card glass-panel">
-          <div class="skill-category-header">
-            <div class="skill-category-icon"><i data-lucide="database"></i></div>
-            <h3>AI & Databases</h3>
-          </div>
-          <div class="skills-list">
-            <div class="skill-item">
-              <div class="skill-info"><span class="skill-name">Gemini API & LLMs</span><span class="skill-level">85%</span></div>
-              <div class="skill-progress-bar"><div class="skill-progress-fill" data-level="85%"></div></div>
-            </div>
-            <div class="skill-item">
-              <div class="skill-info"><span class="skill-name">Pandas / NumPy / ML</span><span class="skill-level">75%</span></div>
-              <div class="skill-progress-bar"><div class="skill-progress-fill" data-level="75%"></div></div>
-            </div>
-            <div class="skill-item">
-              <div class="skill-info"><span class="skill-name">SQLite & MySQL</span><span class="skill-level">85%</span></div>
-              <div class="skill-progress-bar"><div class="skill-progress-fill" data-level="85%"></div></div>
-            </div>
-            <div class="skill-item">
-              <div class="skill-info"><span class="skill-name">MongoDB</span><span class="skill-level">80%</span></div>
-              <div class="skill-progress-bar"><div class="skill-progress-fill" data-level="80%"></div></div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Platforms / Tools -->
-        <div class="skill-category-card glass-panel">
-          <div class="skill-category-header">
-            <div class="skill-category-icon"><i data-lucide="settings"></i></div>
-            <h3>Dev Tools & Deployment</h3>
-          </div>
-          <div class="skills-list">
-            <div class="skill-item">
-              <div class="skill-info"><span class="skill-name">Git & GitHub</span><span class="skill-level">90%</span></div>
-              <div class="skill-progress-bar"><div class="skill-progress-fill" data-level="90%"></div></div>
-            </div>
-            <div class="skill-item">
-              <div class="skill-info"><span class="skill-name">Render / Deployment</span><span class="skill-level">80%</span></div>
-              <div class="skill-progress-bar"><div class="skill-progress-fill" data-level="80%"></div></div>
-            </div>
-            <div class="skill-item">
-              <div class="skill-info"><span class="skill-name">Stripe & Resend APIs</span><span class="skill-level">85%</span></div>
-              <div class="skill-progress-bar"><div class="skill-progress-fill" data-level="85%"></div></div>
-            </div>
-            <div class="skill-item">
-              <div class="skill-info"><span class="skill-name">Linux Basics</span><span class="skill-level">75%</span></div>
-              <div class="skill-progress-bar"><div class="skill-progress-fill" data-level="75%"></div></div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ==========================================
-       PROJECTS SECTION
-       ========================================== -->
   <section id="projects">
-    <div class="container">
-      <div class="section-header">
-        <h2 class="section-title">Projects Showcase</h2>
-        <p class="section-subtitle">Explore a collection of end-to-end projects demonstrating backend power and AI features.</p>
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Projects</h2>
+        <p>Each one is deployed or runnable, with the code on GitHub.</p>
       </div>
+      <div class="projects">
 
-      <div class="projects-filter">
-        <button class="filter-btn active" data-filter="all">All Projects</button>
-        <button class="filter-btn" data-filter="fullstack">Full-Stack</button>
-        <button class="filter-btn" data-filter="ai-backend">AI & Backend</button>
-      </div>
-
-      <div class="projects-grid">
-        <!-- NOVA Assistant -->
-        <article class="project-card glass-panel" data-categories="ai-backend">
-          <div class="project-thumbnail">
-            <div class="project-badge">2026</div>
-            <div class="project-icon-large"><i data-lucide="cpu"></i></div>
+        <article class="proj lead">
+          <div>
+            <p class="yr">2026, Full-stack product</p>
+            <h3>CareerLift AI</h3>
+            <p class="what">A placement prep platform: AI resume review with ATS scoring, graded mock interviews and timed aptitude practice. Launched on LinkedIn and Product Hunt.</p>
+            <div class="metric-row">
+              <div><b>3 tiers</b>Stripe subscription billing</div>
+              <div><b>1–10</b>per-answer interview grading</div>
+              <div><b>OTP</b>passwordless login via Resend</div>
+            </div>
+            <div class="links">
+              <a href="https://job-ready-hub-13.emergent.host" target="_blank" rel="noopener">Open live site</a>
+              <a href="https://github.com/Ateeb09/RESAI" target="_blank" rel="noopener">View code</a>
+            </div>
           </div>
-          <div class="project-card-content">
-            <h3>NOVA – AI Smart Assistant</h3>
-            <div class="project-desc">
-              <ul>
-                <li>Developed an AI-powered smart assistant focused on automation, command handling, and backend workflow execution.</li>
-                <li>Integrated modular command-based processing, background task execution, and scalable architecture design.</li>
-                <li>Designed dynamic command routing for future AI integrations with clean backend separation.</li>
-              </ul>
-            </div>
-            <div class="project-tech">
-              <span class="tech-tag">Python</span>
-              <span class="tech-tag">APIs</span>
-              <span class="tech-tag">Backend Logic</span>
-              <span class="tech-tag">Automation</span>
-            </div>
-            <div class="project-links">
-              <!-- If Nova (diagram).png exists in root, we can view it. We trigger a popup modal -->
-              <button class="btn btn-secondary btn-preview-diagram" data-image="Nova (diagram).png" data-caption="NOVA System Architecture Diagram" aria-label="View Nova Architecture Diagram">
-                <i data-lucide="image"></i> Architecture
-              </button>
-              <a href="https://github.com" target="_blank" class="btn btn-primary" aria-label="View Nova Source Code">
-                Code <i data-lucide="github"></i>
-              </a>
-            </div>
+          <div>
+            <ul>
+              <li>Gemini handles resume gap analysis, bullet rewriting and interview feedback.</li>
+              <li>Stripe Checkout with webhook-driven subscriptions across Free, Basic and Pro.</li>
+              <li>Recharts dashboard with history for every resume analysis, interview and aptitude attempt.</li>
+            </ul>
+            <div class="chips"><span>FastAPI</span><span>React</span><span>TailwindCSS</span><span>MongoDB</span><span>Gemini API</span><span>Stripe</span></div>
           </div>
         </article>
 
-        <!-- CareerLift AI -->
-        <article class="project-card glass-panel" data-categories="fullstack ai-backend">
-          <div class="project-thumbnail">
-            <div class="project-badge">2026</div>
-            <div class="project-icon-large"><i data-lucide="award"></i></div>
-          </div>
-          <div class="project-card-content">
-            <h3>CareerLift AI Platform</h3>
-            <div class="project-desc">
-              <ul>
-                <li>Built a placement prep platform featuring AI-driven resume analysis, ATS scoring, mock interviews, and timed aptitude tests.</li>
-                <li>Integrated Gemini AI for gap analysis, bullet rewriting, and line-by-line grading on a 1–10 scale.</li>
-                <li>Implemented Stripe Checkout subscriptions and passwordless OTP email authentication via Resend API.</li>
-              </ul>
-            </div>
-            <div class="project-tech">
-              <span class="tech-tag">FastAPI</span>
-              <span class="tech-tag">React</span>
-              <span class="tech-tag">MongoDB</span>
-              <span class="tech-tag">Gemini API</span>
-              <span class="tech-tag">Stripe</span>
-            </div>
-            <div class="project-links">
-              <a href="https://job-ready-hub-13.emergent.host" target="_blank" class="btn btn-secondary" aria-label="Visit CareerLift AI website">
-                Live Demo <i data-lucide="external-link"></i>
-              </a>
-              <a href="https://github.com" target="_blank" class="btn btn-primary" aria-label="View CareerLift Source Code">
-                Code <i data-lucide="github"></i>
-              </a>
-            </div>
-          </div>
+        <article class="proj half">
+          <p class="yr">2026, Local AI agent</p>
+          <h3>NOVA</h3>
+          <p class="what">An offline voice-controlled desktop agent: wake word, Whisper speech-to-text, intent parsing, action, spoken reply.</p>
+          <ul>
+            <li>Three-tier intent pipeline (LLM, then rules, then fuzzy keywords) keeps working with the LLM offline.</li>
+            <li>Noise gating, high-pass filtering and mic calibration cut missed commands and false triggers.</li>
+            <li>Terminal commands need spoken confirmation before they run.</li>
+          </ul>
+          <div class="chips"><span>Whisper</span><span>Ollama</span><span>Gemini API</span><span>PyAutoGUI</span><span>Tesseract OCR</span></div>
+          <div class="links"><a href="https://github.com/Ateeb09/NOVA" target="_blank" rel="noopener">View code</a></div>
         </article>
 
-        <!-- Travel2India -->
-        <article class="project-card glass-panel" data-categories="fullstack">
-          <div class="project-thumbnail">
-            <div class="project-badge">2025</div>
-            <div class="project-icon-large"><i data-lucide="compass"></i></div>
-          </div>
-          <div class="project-card-content">
-            <h3>Travel2India Platform</h3>
-            <div class="project-desc">
-              <ul>
-                <li>Designed a responsive travel booking platform with destination listings, booking workflows, and customer inquiry system.</li>
-                <li>Created custom, reusable email utility modules for automated notifications and lead handling across multiple forms.</li>
-                <li>Deployed production environment with static file management, domain configuration, and Render hosting.</li>
-              </ul>
-            </div>
-            <div class="project-tech">
-              <span class="tech-tag">Django</span>
-              <span class="tech-tag">Python</span>
-              <span class="tech-tag">HTML/CSS/JS</span>
-              <span class="tech-tag">SQLite</span>
-              <span class="tech-tag">Render</span>
-            </div>
-            <div class="project-links">
-              <a href="http://www.travel2india.net.in" target="_blank" class="btn btn-secondary" aria-label="Visit Travel2India website">
-                Live Demo <i data-lucide="external-link"></i>
-              </a>
-              <a href="https://github.com" target="_blank" class="btn btn-primary" aria-label="View Travel2India Source Code">
-                Code <i data-lucide="github"></i>
-              </a>
-            </div>
-          </div>
+        <article class="proj half">
+          <p class="yr">Computer vision</p>
+          <h3>ASL Gesture Recognition</h3>
+          <p class="what">A 29-class American Sign Language image classifier with live webcam prediction.</p>
+          <ul>
+            <li>Compared transfer-learning backbones MobileNetV2 and VGG16.</li>
+            <li>Built preprocessing, data augmentation and an evaluation workflow.</li>
+            <li>Real-time inference from a webcam feed.</li>
+          </ul>
+          <div class="chips"><span>CNNs</span><span>Transfer learning</span><span>MobileNetV2</span><span>VGG16</span></div>
+          <div class="links"><a href="https://github.com/Ateeb09/gesture-recognition" target="_blank" rel="noopener">View code</a></div>
         </article>
+
+        <article class="proj half">
+          <p class="yr">2025, Live business</p>
+          <h3>Travel2India</h3>
+          <p class="what">The booking site for my travel brand: destination listings, booking flows and an inquiry system with reusable email modules.</p>
+          <div class="chips"><span>Django</span><span>SQLite</span><span>Render</span></div>
+          <div class="links"><a href="https://travel2india.net.in" target="_blank" rel="noopener">Open live site</a></div>
+        </article>
+
+        <article class="proj half">
+          <p class="yr">Industry immersion</p>
+          <h3>Copenhagen, Denmark</h3>
+          <p class="what">Worked on an industry problem statement with Scandinavian Tobacco Group through the Global Immersion Framework programme.</p>
+          <div class="chips"><span>Cross-cultural teamwork</span><span>Industry problem solving</span></div>
+        </article>
+
       </div>
     </div>
   </section>
 
-  <!-- ==========================================
-       EDUCATION & ACHIEVEMENTS SECTION
-       ========================================== -->
-  <section id="education" class="glass-panel-section">
-    <div class="container">
-      <div class="section-header">
-        <h2 class="section-title">Education & Profile</h2>
-        <p class="section-subtitle">Academic background, achievements, and core interests.</p>
+  <section id="skills">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Skills</h2>
+        <p>Grouped by what I use them for. Every item here is in at least one project above.</p>
       </div>
+      <div class="skills">
+        <div class="skill"><h3>Machine learning</h3><p>PyTorch, TensorFlow/Keras, scikit-learn, Pandas, NumPy, CNNs, transfer learning, model evaluation</p></div>
+        <div class="skill"><h3>GenAI and vision</h3><p>Gemini API, Ollama (Llama 3), Whisper, LLM intent parsing, OpenCV, MediaPipe, Tesseract OCR</p></div>
+        <div class="skill"><h3>Backend</h3><p>FastAPI, Flask, Django, REST APIs, MongoDB, SQL, Temporal workflows</p></div>
+        <div class="skill"><h3>Frontend</h3><p>React, TailwindCSS, Streamlit, Recharts</p></div>
+        <div class="skill"><h3>Ship and integrate</h3><p>Render, Stripe, Resend, Git, GitHub</p></div>
+        <div class="skill"><h3>Languages</h3><p>Python, SQL, JavaScript, Java (basics)</p></div>
+      </div>
+    </div>
+  </section>
 
-      <div class="education-layout">
-        <!-- Left: Education Timeline -->
+  <section id="education">
+    <div class="wrap">
+      <div class="edu">
+        <h2>Education</h2>
         <div>
-          <h3 style="font-size: 1.8rem; margin-bottom: 2rem; display: flex; align-items: center; gap: 0.5rem;">
-            <i data-lucide="graduation-cap" style="color: var(--accent-primary);"></i> Academic Timeline
-          </h3>
-          <div class="timeline">
-            <div class="timeline-item">
-              <div class="timeline-dot"></div>
-              <div class="timeline-content glass-panel">
-                <div class="timeline-header">
-                  <h3>Dayananda Sagar University</h3>
-                  <span class="timeline-date">2023 – 2027</span>
-                </div>
-                <div class="timeline-inst">Bachelor of Technology in Computer Science Engineering</div>
-                <p style="color: var(--text-secondary); margin-bottom: 1rem;">Bangalore, India</p>
-                <div class="timeline-gpa">
-                  CGPA: <span>8.43 / 10</span>
-                </div>
-              </div>
-            </div>
-          </div>
+          <h3>Dayananda Sagar University</h3>
+          <p>B.Tech, Computer Science Engineering<br>Bangalore, 2023 to 2027</p>
         </div>
-
-        <!-- Right: Achievements & Hobbies -->
         <div>
-          <h3 style="font-size: 1.8rem; margin-bottom: 2rem; display: flex; align-items: center; gap: 0.5rem;">
-            <i data-lucide="award" style="color: var(--accent-secondary);"></i> Achievements & Interests
-          </h3>
-          <div class="achievements-list">
-            <div class="achievement-card glass-panel">
-              <div class="achievement-icon"><i data-lucide="check-circle2"></i></div>
-              <p class="achievement-text">Built and deployed multiple end-to-end software applications showcasing strong backend and integration engineering skills.</p>
-            </div>
-
-            <div class="achievement-card glass-panel">
-              <div class="achievement-icon"><i data-lucide="activity"></i></div>
-              <p class="achievement-text">Regularly practice Data Structures & Algorithms (DSA), aptitude, and backend logical problems for technical interview readiness.</p>
-            </div>
-
-            <div class="achievement-card glass-panel">
-              <div class="achievement-icon"><i data-lucide="trending-up"></i></div>
-              <p class="achievement-text">Deep interest in systems design, AI systems integration, scalable application workflows, and learning emerging tech.</p>
-            </div>
-
-            <div class="achievement-card glass-panel">
-              <div class="achievement-icon"><i data-lucide="gamepad-2"></i></div>
-              <p class="achievement-text"><strong>Hobbies:</strong> Football player, continuous self-learning explorer, and persistent project builder.</p>
-            </div>
-          </div>
+          <p class="big">8.43</p>
+          <p>CGPA out of 10</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ==========================================
-       CONTACT SECTION
-       ========================================== -->
-  <section id="contact">
-    <div class="container">
-      <div class="section-header">
-        <h2 class="section-title">Get In Touch</h2>
-        <p class="section-subtitle">Have a project idea, job opportunity, or just want to connect? Feel free to reach out!</p>
-      </div>
-
-      <div class="contact-grid">
-        <!-- Contact Details -->
-        <div class="contact-info">
-          <div class="contact-card glass-panel">
-            <div class="contact-icon-wrapper">
-              <i data-lucide="mail"></i>
-            </div>
-            <div class="contact-details-text">
-              <h4>Email Me</h4>
-              <p><a href="mailto:ateebahmad009@gmail.com">ateebahmad009@gmail.com</a></p>
-            </div>
-          </div>
-
-          <div class="contact-card glass-panel">
-            <div class="contact-icon-wrapper">
-              <i data-lucide="phone"></i>
-            </div>
-            <div class="contact-details-text">
-              <h4>Call Me</h4>
-              <p><a href="tel:+917428472221">+91 7428472221</a></p>
-            </div>
-          </div>
-
-          <div class="contact-card glass-panel">
-            <div class="contact-icon-wrapper">
-              <i data-lucide="map-pin"></i>
-            </div>
-            <div class="contact-details-text">
-              <h4>Location</h4>
-              <p>Bangalore, India</p>
-            </div>
-          </div>
-        </div>
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <h2>Hiring an AI/ML intern for 3 months?</h2>
+      <p>I'm looking for a team where I can work on real models and real data. Email is the fastest way to reach me.</p>
+      <a class="mail" href="mailto:ateebahmad009@gmail.com">ateebahmad009@gmail.com</a>
+      <div class="socials">
+        <a href="https://github.com/Ateeb09" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/ateeb-ahmad-dev/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="tel:+917428472221">+91 74284 72221</a>
+        <a href="Ateeb_Resume.pdf" target="_blank" rel="noopener">Resume</a>
       </div>
     </div>
   </section>
+</main>
 
-  <!-- ==========================================
-       MODAL FOR DIAGRAM PREVIEWS
-       ========================================== -->
-  <div id="diagram-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-caption">
-    <div class="modal-content-wrapper glass-panel">
-      <button id="modal-close" class="modal-close" aria-label="Close image popup">&times;</button>
-      <div class="modal-body">
-        <img id="modal-img" src="" alt="Architecture Diagram Preview">
-        <div id="modal-caption" class="modal-caption"></div>
-      </div>
-    </div>
-  </div>
+<footer><div class="wrap">© 2026 Ateeb Ahmad. Built in Bangalore.</div></footer>
 
-  <!-- ==========================================
-       FOOTER
-       ========================================== -->
-  <footer class="footer">
-    <div class="container">
-      <div class="footer-content">
-        <div class="footer-logo">Ateeb Ahmad</div>
-        <div class="footer-socials">
-          <a href="https://linkedin.com" target="_blank" class="social-link" aria-label="LinkedIn Profile">
-            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-linkedin"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
-          </a>
-          <a href="https://github.com" target="_blank" class="social-link" aria-label="GitHub Profile">
-            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-github"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
-          </a>
-          <a href="mailto:ateebahmad009@gmail.com" class="social-link" aria-label="Send Email">
-            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-mail"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-          </a>
-        </div>
-      </div>
+<script>
+(function(){
+  // Each command: transcript, what each tier returns (online), whether rules/fuzzy can catch it, and the action
+  const cmds = [
+    { said:"open chrome and search fastapi docs",
+      llm:"intent: browser.search", rules:"no rule for compound command", fuzzy:"matched: chrome",
+      online:'<b>open_app("chrome")</b> → <b>search("fastapi docs")</b><br>NOVA: "Searching FastAPI docs in Chrome."',
+      offline:'<b>open_app("chrome")</b> (search part dropped)<br>NOVA: "Opening Chrome."',
+      rulesHit:false, fuzzyHit:true },
+    { said:"volume up",
+      llm:"intent: system.volume +10", rules:"rule: volume_up", fuzzy:"not needed",
+      online:'<b>set_volume(+10)</b><br>NOVA: "Volume up."',
+      offline:'<b>set_volume(+10)</b><br>NOVA: "Volume up."',
+      rulesHit:true, fuzzyHit:true },
+    { said:"opn spotfy",
+      llm:"intent: app.open spotify", rules:"no exact match", fuzzy:"matched: spotify (0.82)",
+      online:'<b>open_app("spotify")</b><br>NOVA: "Opening Spotify."',
+      offline:'<b>open_app("spotify")</b><br>NOVA: "Opening Spotify."',
+      rulesHit:false, fuzzyHit:true },
+    { said:"run git status",
+      llm:"intent: terminal.run", rules:"rule: terminal_command", fuzzy:"not needed",
+      online:'<span class="warn">Terminal command needs confirmation.</span><br>NOVA: "Run git status? Say yes to confirm."',
+      offline:'<span class="warn">Terminal command needs confirmation.</span><br>NOVA: "Run git status? Say yes to confirm."',
+      rulesHit:true, fuzzyHit:true }
+  ];
+  const btns = [...document.querySelectorAll('.cmd')];
+  const tiers = [...document.querySelectorAll('.tier')];
+  const heard = document.getElementById('heard');
+  const out = document.getElementById('out');
+  const llm = document.getElementById('llm');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let current = null, timers = [];
 
-      <div class="footer-bottom">
-        <div>&copy; 2026 Ateeb Ahmad. All Rights Reserved.</div>
-        <div style="display: flex; align-items: center; gap: 1rem;">
-          <span>Designed with Purple Glow</span>
-          <button id="scroll-top" class="scroll-top-btn" aria-label="Scroll back to top">
-            <i data-lucide="arrow-up"></i>
-          </button>
-        </div>
-      </div>
-    </div>
-  </footer>
+  function setTier(i, cls, text){
+    tiers[i].className = 'tier' + (cls ? ' ' + cls : '');
+    tiers[i].querySelector('.res').textContent = text;
+  }
+  function run(i){
+    timers.forEach(clearTimeout); timers = [];
+    current = i;
+    btns.forEach((b,j)=>b.setAttribute('aria-pressed', j===i));
+    const c = cmds[i], online = llm.checked;
+    tiers.forEach((_,k)=>setTier(k,'','waiting'));
+    heard.innerHTML = '<em>whisper ›</em> ' + c.said;
+    out.textContent = 'Resolving…';
 
-  <script src="script.js"></script>
+    // Decide the steps
+    const steps = [];
+    if (online){ steps.push([0,'hit',c.llm]); }
+    else {
+      steps.push([0,'skip','offline, skipped']);
+      if (c.rulesHit) steps.push([1,'hit',c.rules]);
+      else { steps.push([1,'skip',c.rules]); steps.push([2,'hit',c.fuzzy]); }
+    }
+    const delay = reduce ? 0 : 380;
+    steps.forEach((s,n)=>timers.push(setTimeout(()=>setTier(s[0],s[1],s[2]), delay*(n+1))));
+    timers.push(setTimeout(()=>{ out.innerHTML = online ? c.online : c.offline; }, delay*(steps.length+1)));
+  }
+  btns.forEach((b,i)=>b.addEventListener('click',()=>run(i)));
+  llm.addEventListener('change',()=>{ if(current!==null) run(current); });
+  run(0);
+})();
+</script>
 </body>
 </html>
